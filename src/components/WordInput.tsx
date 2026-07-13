@@ -1,13 +1,15 @@
-import { SubmitEvent, useState } from "react"; // 1. Importamos SubmitEvent
+import { SubmitEvent, useState } from "react";
 
 type WordInputProps = {
   onSubmit: (word: string) => void;
   disabled?: boolean;
+  loading?: boolean;
 };
 
 function WordInput({
   onSubmit,
   disabled = false,
+  loading = false,
 }: WordInputProps) {
   const [value, setValue] = useState("");
 
@@ -25,25 +27,43 @@ function WordInput({
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input
+    <form onSubmit={handleSubmit}
+      style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "10px",
+            }}>
+      <input style={{
+              width: "300px",
+              padding: "10px",
+              fontSize: "15px",
+              borderRadius: "8px",
+            }}
         type="text"
-        autoFocus
-        maxLength={30}
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        disabled={disabled || loading}
         placeholder={
           disabled
             ? "La partida terminó"
+            : loading
+            ? "Validando palabra..."
             : "Ingresá una palabra"
         }
-        value={value}
-        onChange={(event) =>
-          setValue(event.target.value)
-        }
-        disabled={disabled}
       />
 
       <button
         type="submit"
+        style={{
+          width: "150px",
+          borderRadius: "8px",
+          backgroundColor: "#4f46e5",
+          color: "#fff",
+          border: "none",
+          padding: "7px",
+          fontSize: "18px",
+          margin: "0 auto",
+        }}
         disabled={disabled}
       >
         Enviar
