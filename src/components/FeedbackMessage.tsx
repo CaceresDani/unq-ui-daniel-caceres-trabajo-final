@@ -1,5 +1,5 @@
 type FeedbackMessageProps = {
-  message: string;
+  message?: string;
   type: "error" | "success" | "info";
 };
 
