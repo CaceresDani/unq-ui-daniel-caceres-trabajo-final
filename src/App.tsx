@@ -148,15 +148,35 @@ function App() {
 
   return (
     <div className="game">
-      <div className="game-status">
-        <ScoreBoard score={score} />
+      <h1 style={{ 
+        textAlign: "center",
+        marginTop: "50px",
+        }}>
+          Palabras encadenadas
+          </h1>
+      <div style={{
+            marginBottom: "10px",
+            marginTop: "100px",
+          }}>
         <Timer secondsLeft={secondsLeft} />
       </div>
 
-      <WordInput
-        onSubmit={handleWordSubmit}
-        disabled={isValidating || gameOver}
-      />
+      <div style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: "40px",
+          marginTop: "30px",
+        }}>
+        <WordInput
+          onSubmit={handleWordSubmit}
+          disabled={gameOver}
+          loading={isValidating}
+        />
+
+        <ScoreBoard score={score} />
+
+      </div>
 
       <FeedbackMessage
         message={feedback.message}
