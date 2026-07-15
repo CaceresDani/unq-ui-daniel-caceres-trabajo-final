@@ -1,17 +1,23 @@
-import { SubmitEvent, useState } from "react";
+import { SubmitEvent, useState, useEffect } from "react";
 
 type WordInputProps = {
   onSubmit: (word: string) => void;
   disabled?: boolean;
   loading?: boolean;
+  requiredLetter?: string;
 };
 
 function WordInput({
   onSubmit,
   disabled = false,
   loading = false,
+  requiredLetter = "",
 }: WordInputProps) {
   const [value, setValue] = useState("");
+
+  useEffect(() => {
+    setValue(requiredLetter);
+  }, [requiredLetter]);
 
   const handleSubmit = (
     event: SubmitEvent<HTMLFormElement>
@@ -23,7 +29,7 @@ function WordInput({
     if (!word) return;
 
     onSubmit(word);
-    setValue("");
+    setValue(requiredLetter);
   };
 
   return (

@@ -75,16 +75,20 @@ function App() {
     if (!hasStarted || gameOver) return;
 
     if (secondsLeft <= 0) {
-      setGameOver(true);
+      if (!isValidating) {
+        setGameOver(true);
+      }
       return;
     }
 
     const timeoutId = setTimeout(() => {
-      setSecondsLeft((prev) => prev - 1);
+    setSecondsLeft((previousSeconds) =>
+        Math.max(previousSeconds - 1, 0)
+      );
     }, 1000);
 
     return () => clearTimeout(timeoutId);
-  }, [hasStarted, gameOver, secondsLeft]);
+  }, [hasStarted, gameOver, isValidating, secondsLeft]);
 
   const isRepeated = (word: string) => {
     return words.includes(word);
@@ -108,7 +112,7 @@ function App() {
   };
 
   const handleWordSubmit = async (rawWord: string) => {
-    if (gameOver || isValidating) return;
+    if (gameOver || isValidating || secondsLeft <= 0) return;
 
     const word = rawWord.trim().toLowerCase();
 
@@ -130,6 +134,8 @@ function App() {
       return;
     }
 
+    const secondsBeforeValidation = secondsLeft;
+
     setIsValidating(true);
 
     setFeedback({
@@ -141,6 +147,7 @@ function App() {
       const data = await getWordData(word);
 
       if (!data.exists) {
+        setSecondsLeft(secondsBeforeValidation);
         setFeedback({
           message: "La palabra no existe",
           type: "error",
@@ -157,6 +164,8 @@ function App() {
         type: "success",
       });
     } catch {
+      setSecondsLeft(secondsBeforeValidation);
+
       setFeedback({
         message: "No se pudo validar la palabra, intentá nuevamente",
         type: "error",
@@ -182,11 +191,17 @@ function App() {
       <GameOverScreen
         finalScore={score}
         wordCount={words.length}
+        words={words}
         onSave={handleSaveScore}
         onRestart={handleRestart}
       />
     );
   }
+
+  const requiredLetter =
+  words.length > 0
+    ? normalizeForComparison(words[words.length - 1]).slice(-1)
+    : "";
 
   return (
   <div
@@ -198,7 +213,6 @@ function App() {
       padding: "0 50px",
     }}
   >
-    {/* IZQUIERDA */}
     <div
       style={{
         display: "flex",
@@ -208,7 +222,6 @@ function App() {
       <Leaderboard scores={leaderboard} />
     </div>
 
-    {/* CENTRO */}
     <div
       style={{
         display: "flex",
@@ -228,6 +241,7 @@ function App() {
           onSubmit={handleWordSubmit}
           disabled={gameOver}
           loading={isValidating}
+          requiredLetter={requiredLetter}
         />
       </div>
 
@@ -243,7 +257,6 @@ function App() {
       </div>
     </div>
 
-    {/* DERECHA */}
     <div
       style={{
         display: "flex",
