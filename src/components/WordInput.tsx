@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type WordInputProps = {
   onSubmit: (word: string) => void;
@@ -14,6 +14,7 @@ function WordInput({
   requiredLetter = "",
 }: WordInputProps) {
   const [value, setValue] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setValue(requiredLetter);
@@ -21,13 +22,27 @@ function WordInput({
 
   const isDisabled = disabled || loading;
 
-  const submitWord = () => {
+  const focusInput = () => {
+    const input = inputRef.current;
+
+    if (!input) return;
+
+    input.focus();
+
+    const lastPosition = input.value.length;
+    input.setSelectionRange(lastPosition, lastPosition);
+  };
+
+  const submitWord = async () => {
     const word = value.trim().toLowerCase();
 
     if (!word) return;
-
-    onSubmit(word);
     setValue(requiredLetter);
+    await onSubmit(word);
+
+    window.setTimeout(() => {
+      focusInput();
+    }, 0);
   };
 
   return (
@@ -40,6 +55,7 @@ function WordInput({
       aria-busy={loading}
     >
       <input
+        ref={inputRef}
         className="word-input__field"
         type="text"
         value={value}
