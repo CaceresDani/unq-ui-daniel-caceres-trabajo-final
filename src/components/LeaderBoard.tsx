@@ -8,61 +8,40 @@ type LeaderboardProps = {
 };
 
 function Leaderboard({ scores }: LeaderboardProps) {
+  const topScores = scores.slice(0, 10);
   return (
     <section
-      className="leaderboard-scroll"
-      style={{
-        width: "min(100%, 320px)",
-        height: "clamp(300px, 60vh, 520px)",
-        padding: "clamp(18px, 4vw, 30px)",
-        borderRadius: "clamp(18px, 4vw, 30px)",
-        backgroundColor: "#021a38",
-        boxSizing: "border-box",
-        overflowY: "auto",
-        overflowX: "hidden",
-      }}
+      className="leaderboard leaderboard-scroll"
+      aria-label="Tabla de mejores puntajes"
     >
-      <h2
-        style={{
-          margin: "0 0 clamp(16px, 3vw, 24px)",
-          textAlign: "center",
-          fontSize: "clamp(22px, 5vw, 30px)",
-        }}
-      >
+      <h2 className="leaderboard__title">
         Top 10
       </h2>
 
-      {scores.length === 0 ? (
-        <p
-          style={{
-            textAlign: "center",
-            fontStyle: "italic",
-            fontSize: "clamp(14px, 3vw, 18px)",
-            opacity: 0.6,
-          }}
-        >
+      {topScores.length === 0 ? (
+        <p className="leaderboard__empty">
           Aún no hay puntajes
         </p>
       ) : (
-        scores.map((entry, index) => (
-          <div
-            key={`${entry.name}-${entry.score}-${index}`}
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              padding: "clamp(10px, 2vw, 14px) 0",
-              borderBottom: "1px solid #20324a",
-              fontSize: "clamp(14px, 3vw, 18px)",
-            }}
-          >
-            <span>
-              {index + 1}. {entry.name}
-            </span>
+        <div className="leaderboard__list">
+          {topScores.map((entry, index) => (
+            <div
+              className="leaderboard__entry"
+              key={`${entry.name}-${entry.score}-${index}`}
+            >
+              <span
+                className="leaderboard__player"
+                title={entry.name}
+              >
+                {index + 1}. {entry.name}
+              </span>
 
-            <strong>{entry.score}</strong>
-          </div>
-        ))
+              <strong className="leaderboard__score">
+                {entry.score}
+              </strong>
+            </div>
+          ))}
+        </div>
       )}
     </section>
   );

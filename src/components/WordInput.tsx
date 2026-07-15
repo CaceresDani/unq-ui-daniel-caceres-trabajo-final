@@ -27,27 +27,20 @@ function WordInput({
     if (!word) return;
 
     onSubmit(word);
-
-    // Mantiene la letra requerida mientras se espera la respuesta.
     setValue(requiredLetter);
   };
 
   return (
     <form
+      className="word-input"
       onSubmit={(event) => {
         event.preventDefault();
         submitWord();
       }}
-      style={{
-        width: "min(100%, 320px)",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: "10px",
-      }}
       aria-busy={loading}
     >
       <input
+        className="word-input__field"
         type="text"
         value={value}
         maxLength={30}
@@ -61,28 +54,12 @@ function WordInput({
               ? "Validando palabra..."
               : "Ingresá una palabra"
         }
-        style={{
-          width: "100%",
-          boxSizing: "border-box",
-          padding: "clamp(9px, 2vw, 12px)",
-          fontSize: "clamp(14px, 3vw, 16px)",
-          borderRadius: "8px",
-        }}
       />
 
       <button
+        className="word-input__button"
         type="submit"
         disabled={isDisabled}
-        style={{
-          width: "min(100%, 150px)",
-          padding: "clamp(7px, 2vw, 10px)",
-          border: "none",
-          borderRadius: "8px",
-          backgroundColor: isDisabled ? "#4b5563" : "#4f46e5",
-          color: "#fff",
-          fontSize: "clamp(15px, 3vw, 18px)",
-          cursor: isDisabled ? "not-allowed" : "pointer",
-        }}
       >
         {loading ? "Validando..." : "Enviar"}
       </button>
