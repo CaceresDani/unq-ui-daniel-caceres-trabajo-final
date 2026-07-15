@@ -18,7 +18,7 @@ function WordChain({ words }: WordChainProps) {
     <div
       ref={lastWordRef}
       style={{
-        width: "500px",
+        width: "350px",
         margin: "40px auto",
         padding: "20px",
         border: "1px solid #2e303a",
