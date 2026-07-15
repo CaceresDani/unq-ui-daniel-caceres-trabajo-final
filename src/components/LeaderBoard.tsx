@@ -9,21 +9,24 @@ type LeaderboardProps = {
 
 function Leaderboard({ scores }: LeaderboardProps) {
   return (
-    <div
+    <section
+      className="leaderboard-scroll"
       style={{
-        width: "220px",
-        maxHeight: "400px",
+        width: "320px",
+        height: "520px",
+        padding: "30px 38px",
+        borderRadius: "30px",
+        backgroundColor: "#021a38",
+        boxSizing: "border-box",
         overflowY: "auto",
-        padding: "30px",
-        borderRadius: "25px",
-        backgroundColor: "#02152e",
-        flexShrink: 0,
+        overflowX: "hidden",
       }}
     >
       <h2
         style={{
-          marginBottom: "10px",
+          marginBottom: "24px",
           textAlign: "center",
+          fontSize: "30px",
         }}
       >
         Top 10
@@ -33,8 +36,8 @@ function Leaderboard({ scores }: LeaderboardProps) {
         <p
           style={{
             textAlign: "center",
-            opacity: 0.6,
             fontStyle: "italic",
+            opacity: 0.6,
           }}
         >
           Aún no hay puntajes
@@ -47,11 +50,8 @@ function Leaderboard({ scores }: LeaderboardProps) {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
-              padding: "10px 0",
-              borderBottom:
-                index !== scores.length - 1
-                  ? "1px solid #1e293b"
-                  : "none",
+              padding: "14px 0",
+              borderBottom: "1px solid #20324a",
             }}
           >
             <span>
@@ -62,7 +62,7 @@ function Leaderboard({ scores }: LeaderboardProps) {
           </div>
         ))
       )}
-    </div>
+    </section>
   );
 }
 

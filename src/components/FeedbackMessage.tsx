@@ -6,7 +6,7 @@ type FeedbackMessageProps = {
 function FeedbackMessage({ message, type }: FeedbackMessageProps) {
   if (!message) return null;
 
-  return <p className={`feedback feedback--${type}`}>{message}</p>;
+  return <p >{message}</p>;
 }
 
 export default FeedbackMessage;
