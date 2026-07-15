@@ -6,6 +6,7 @@ import WordInput from "./components/WordInput";
 import FeedbackMessage from "./components/FeedbackMessage";
 import GameOverScreen from "./components/GameOverScreen";
 import { getWordData } from "./services/wordService";
+import Leaderboard from "./components/LeaderBoard";
 
 const TURN_DURATION = 15;
 
@@ -13,6 +14,13 @@ type Feedback = {
   message: string;
   type: "error" | "success" | "info";
 };
+
+
+type LeaderboardEntry = {
+  name: string;
+  score: number;
+};
+
 
 const normalizeForComparison = (text: string) =>
   text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -29,6 +37,39 @@ function App() {
   const [isValidating, setIsValidating] = useState(false);
 
   const hasStarted = words.length > 0;
+
+  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
+
+  const handleSaveScore = (name: string) => {
+  const updatedLeaderboard = [
+    ...leaderboard,
+    {
+      name,
+      score,
+    },
+  ]
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 10);
+
+    setLeaderboard(updatedLeaderboard);
+
+    localStorage.setItem(
+      "leaderboard",
+      JSON.stringify(updatedLeaderboard)
+    );
+
+    handleRestart();
+  };
+
+
+  useEffect(() => {
+  const savedScores =
+    localStorage.getItem("leaderboard");
+
+  if (savedScores) {
+    setLeaderboard(JSON.parse(savedScores));
+  }
+  }, []);
 
   useEffect(() => {
     if (!hasStarted || gameOver) return;
@@ -141,50 +182,77 @@ function App() {
       <GameOverScreen
         finalScore={score}
         wordCount={words.length}
+        onSave={handleSaveScore}
         onRestart={handleRestart}
       />
     );
   }
 
   return (
-    <div className="game">
-      <h1 style={{ 
-        textAlign: "center",
-        marginTop: "50px",
-        }}>
-          Palabras encadenadas
-          </h1>
-      <div style={{
-            marginBottom: "10px",
-            marginTop: "100px",
-          }}>
-        <Timer secondsLeft={secondsLeft} />
-      </div>
+  <div
+    style={{
+      display: "grid",
+      gridTemplateColumns: "320px 1fr 220px",
+      minHeight: "100vh",
+      alignItems: "center",
+      padding: "0 50px",
+    }}
+  >
+    {/* IZQUIERDA */}
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "center",
+      }}
+    >
+      <Leaderboard scores={leaderboard} />
+    </div>
 
-      <div style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          gap: "40px",
-          marginTop: "30px",
-        }}>
+    {/* CENTRO */}
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <h1 style={{ marginBottom: "70px" }}>
+        Palabras encadenadas
+      </h1>
+
+      <Timer secondsLeft={secondsLeft} />
+
+      <div style={{ marginTop: "40px" }}>
         <WordInput
           onSubmit={handleWordSubmit}
           disabled={gameOver}
           loading={isValidating}
         />
-
-        <ScoreBoard score={score} />
-
       </div>
 
-      <FeedbackMessage
-        message={feedback.message}
-        type={feedback.type}
-      />
+      <div style={{ marginTop: "20px", minHeight: "30px" }}>
+        <FeedbackMessage
+          message={feedback.message}
+          type={feedback.type}
+        />
+      </div>
 
-      <WordChain words={words} />
+      <div style={{ marginTop: "40px" }}>
+        <WordChain words={words} />
+      </div>
     </div>
+
+    {/* DERECHA */}
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "center",
+      }}
+    >
+      <ScoreBoard score={score} />
+    </div>
+  </div>
   );
 }
 
