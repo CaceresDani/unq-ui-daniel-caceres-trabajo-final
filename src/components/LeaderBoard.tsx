@@ -12,10 +12,10 @@ function Leaderboard({ scores }: LeaderboardProps) {
     <section
       className="leaderboard-scroll"
       style={{
-        width: "320px",
-        height: "520px",
-        padding: "30px 38px",
-        borderRadius: "30px",
+        width: "min(100%, 320px)",
+        height: "clamp(300px, 60vh, 520px)",
+        padding: "clamp(18px, 4vw, 30px)",
+        borderRadius: "clamp(18px, 4vw, 30px)",
         backgroundColor: "#021a38",
         boxSizing: "border-box",
         overflowY: "auto",
@@ -24,9 +24,9 @@ function Leaderboard({ scores }: LeaderboardProps) {
     >
       <h2
         style={{
-          marginBottom: "24px",
+          margin: "0 0 clamp(16px, 3vw, 24px)",
           textAlign: "center",
-          fontSize: "30px",
+          fontSize: "clamp(22px, 5vw, 30px)",
         }}
       >
         Top 10
@@ -37,6 +37,7 @@ function Leaderboard({ scores }: LeaderboardProps) {
           style={{
             textAlign: "center",
             fontStyle: "italic",
+            fontSize: "clamp(14px, 3vw, 18px)",
             opacity: 0.6,
           }}
         >
@@ -50,8 +51,9 @@ function Leaderboard({ scores }: LeaderboardProps) {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
-              padding: "14px 0",
+              padding: "clamp(10px, 2vw, 14px) 0",
               borderBottom: "1px solid #20324a",
+              fontSize: "clamp(14px, 3vw, 18px)",
             }}
           >
             <span>

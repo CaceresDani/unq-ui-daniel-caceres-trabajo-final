@@ -204,68 +204,41 @@ function App() {
     : "";
 
   return (
-  <div
-    style={{
-      display: "grid",
-      gridTemplateColumns: "320px 1fr 220px",
-      minHeight: "100vh",
-      alignItems: "center",
-      padding: "0 50px",
-    }}
-  >
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "center",
-      }}
-    >
-      <Leaderboard scores={leaderboard} />
-    </div>
+    <main className="app-layout">
+      <aside className="app-leaderboard">
+        <Leaderboard scores={leaderboard} />
+      </aside>
 
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <h1 style={{ marginBottom: "70px" }}>
-        Palabras encadenadas
-      </h1>
+      <section className="app-game">
+        <h1 className="app-title">
+          Palabras encadenadas
+        </h1>
 
-      <Timer secondsLeft={secondsLeft} />
+        <Timer secondsLeft={secondsLeft} />
 
-      <div style={{ marginTop: "40px" }}>
-        <WordInput
-          onSubmit={handleWordSubmit}
-          disabled={gameOver}
-          loading={isValidating}
-          requiredLetter={requiredLetter}
-        />
-      </div>
+        <div className="app-input">
+          <WordInput
+            onSubmit={handleWordSubmit}
+            disabled={gameOver}
+            loading={isValidating}
+            requiredLetter={requiredLetter}
+          />
+        </div>
 
-      <div style={{ marginTop: "20px", minHeight: "30px" }}>
-        <FeedbackMessage
-          message={feedback.message}
-          type={feedback.type}
-        />
-      </div>
+        <div className="app-feedback">
+          <FeedbackMessage
+            message={feedback.message}
+            type={feedback.type}
+          />
+        </div>
 
-      <div style={{ marginTop: "40px" }}>
         <WordChain words={words} />
-      </div>
-    </div>
+      </section>
 
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "center",
-      }}
-    >
-      <ScoreBoard score={score} />
-    </div>
-  </div>
+      <aside className="app-score">
+        <ScoreBoard score={score} />
+      </aside>
+    </main>
   );
 }
 

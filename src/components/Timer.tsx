@@ -12,16 +12,22 @@ function Timer({ secondsLeft }: TimerProps) {
         display: "inline-flex",
         flexDirection: "column",
         alignItems: "center",
+        width: "clamp(90px, 18vw, 110px)",
       }}
     >
-      <span>{secondsLeft}s</span>
+      <span
+      style={{
+          fontSize: "clamp(18px, 4vw, 24px)",
+          fontWeight: 600,
+        }}
+      >{secondsLeft}s</span>
 
       <div
         style={{
           width: "110px",
-          height: "5px",
+          height: "clamp(4px, 1vw, 5px)",
           backgroundColor: "#ddd",
-          borderRadius: "5px",
+          borderRadius: "999px",
           overflow: "hidden",
           marginTop: "8px",
         }}

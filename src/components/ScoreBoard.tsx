@@ -6,19 +6,21 @@ function ScoreBoard({ score }: ScoreBoardProps) {
   return (
     <section
       style={{
-        width: "180px",
-        padding: "28px 20px",
+        width: "clamp(140px, 35vw, 180px)",
+        padding: "clamp(18px, 4vw, 28px) clamp(14px, 3vw, 20px)",
         backgroundColor: "#021a38",
         border: "1px solid #20324a",
-        borderRadius: "24px",
+        borderRadius: "clamp(16px, 4vw, 24px)",
         textAlign: "center",
         boxSizing: "border-box",
+        flexShrink: 0,
       }}
+      aria-label={`Puntaje actual: ${score}`}
     >
       <h2
         style={{
-          margin: "0 0 14px",
-          fontSize: "28px",
+          margin: "0 0 clamp(8px, 2vw, 14px)",
+          fontSize: "clamp(20px, 5vw, 28px)",
         }}
       >
         Puntaje
@@ -27,10 +29,12 @@ function ScoreBoard({ score }: ScoreBoardProps) {
       <p
         style={{
           margin: 0,
-          fontSize: "36px",
+          fontSize: "clamp(28px, 8vw, 36px)",
+          lineHeight: 1,
           fontWeight: "bold",
           color: "#a9c9ef",
         }}
+        aria-live="polite"
       >
         {score}
       </p>

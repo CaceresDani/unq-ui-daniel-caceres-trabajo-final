@@ -135,3 +135,131 @@ code {
   height: 0;
 }
 
+.app-layout {
+  width: 100%;
+  min-height: 100svh;
+  display: grid;
+
+  grid-template-columns:
+    minmax(260px, 320px)
+    minmax(0, 1fr)
+    minmax(150px, 220px);
+
+  grid-template-areas:
+    "leaderboard game score";
+
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+  padding: clamp(20px, 4vw, 50px);
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.app-leaderboard {
+  grid-area: leaderboard;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.app-game {
+  grid-area: game;
+  width: min(100%, 780px);
+  justify-self: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+}
+
+.app-score {
+  grid-area: score;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.app-title {
+  margin: 0 0 clamp(36px, 8vh, 70px);
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.05;
+  text-align: center;
+}
+
+.app-input {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(24px, 5vh, 40px);
+}
+
+.app-feedback {
+  min-height: 30px;
+  margin-top: clamp(12px, 3vh, 20px);
+  text-align: center;
+}
+
+/* Tablets */
+@media (max-width: 1100px) {
+  .app-layout {
+    min-height: auto;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    grid-template-areas:
+      "game game"
+      "leaderboard score";
+
+    align-items: start;
+    gap: 32px;
+    padding: 24px;
+  }
+
+  .app-title {
+    margin-bottom: 40px;
+  }
+
+  .app-leaderboard,
+  .app-score {
+    align-self: start;
+  }
+}
+
+/* Celulares */
+@media (max-width: 650px) {
+  .app-layout {
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-areas:
+      "game"
+      "score"
+      "leaderboard";
+
+    gap: 24px;
+    padding: 16px;
+  }
+
+  .app-game {
+    width: 100%;
+  }
+
+  .app-title {
+    margin-bottom: 32px;
+    font-size: clamp(32px, 11vw, 44px);
+  }
+
+  .app-input {
+    margin-top: 28px;
+  }
+
+  .app-score,
+  .app-leaderboard {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -17,10 +17,11 @@ function GameOverScreen({
 }: GameOverScreenProps) {
   const [name, setName] = useState("");
 
-  const handleSave = () => {
-    const normalizedName = name.trim().toUpperCase();
+  const normalizedName = name.trim().toUpperCase();
+  const canSave = normalizedName.length > 0;
 
-    if (!normalizedName) return;
+  const handleSave = () => {
+    if (!canSave) return;
 
     onSave(normalizedName);
   };
@@ -28,21 +29,21 @@ function GameOverScreen({
   return (
     <main
       style={{
-        minHeight: "100vh",
+        width: "100%",
+        minHeight: "100dvh",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        padding: "24px",
+        padding: "12px",
         boxSizing: "border-box",
       }}
     >
       <section
         style={{
-          width: "100%",
-          maxWidth: "760px",
-          padding: "40px",
+          width: "min(100%, 760px)",
+          padding: "clamp(16px, 2.5vh, 28px)",
           border: "1px solid #273449",
-          borderRadius: "24px",
+          borderRadius: "clamp(16px, 3vw, 24px)",
           backgroundColor: "#081a32",
           boxShadow: "0 20px 50px rgba(0, 0, 0, 0.35)",
           textAlign: "center",
@@ -51,8 +52,9 @@ function GameOverScreen({
       >
         <h1
           style={{
-            margin: "0 0 12px",
-            fontSize: "42px",
+            margin: "0 0 6px",
+            fontSize: "clamp(28px, 5vw, 42px)",
+            lineHeight: 1.1,
           }}
         >
           ¡Partida finalizada!
@@ -60,7 +62,8 @@ function GameOverScreen({
 
         <p
           style={{
-            marginBottom: "30px",
+            margin: "0 0 clamp(14px, 2.5vh, 22px)",
+            fontSize: "clamp(14px, 2.5vh, 18px)",
             opacity: 0.7,
           }}
         >
@@ -71,26 +74,56 @@ function GameOverScreen({
           style={{
             display: "flex",
             justifyContent: "center",
-            gap: "60px",
-            marginBottom: "32px",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "clamp(30px, 7vw, 60px)",
+            marginBottom: "clamp(16px, 2.5vh, 24px)",
           }}
         >
-          <div>
-            <p style={{ marginBottom: "8px", opacity: 0.7 }}>
+          <div
+            style={{
+              minWidth: "110px",
+            }}
+          >
+            <p
+              style={{
+                margin: "0 0 8px",
+                fontSize: "clamp(14px, 3vw, 18px)",
+                opacity: 0.7,
+              }}
+            >
               Palabras
             </p>
 
-            <strong style={{ fontSize: "34px" }}>
+            <strong
+              style={{
+                fontSize: "clamp(28px, 7vw, 34px)",
+              }}
+            >
               {wordCount}
             </strong>
           </div>
 
-          <div>
-            <p style={{ marginBottom: "8px", opacity: 0.7 }}>
+          <div
+            style={{
+              minWidth: "110px",
+            }}
+          >
+            <p
+              style={{
+                margin: "0 0 8px",
+                fontSize: "clamp(14px, 3vw, 18px)",
+                opacity: 0.7,
+              }}
+            >
               Puntaje final
             </p>
 
-            <strong style={{ fontSize: "34px" }}>
+            <strong
+              style={{
+                fontSize: "clamp(28px, 7vw, 34px)",
+              }}
+            >
               {finalScore}
             </strong>
           </div>
@@ -98,27 +131,31 @@ function GameOverScreen({
 
         <div
           style={{
-            marginBottom: "32px",
+            width: "100%",
+            marginBottom: "clamp(24px, 5vw, 32px)",
             textAlign: "left",
           }}
         >
           <h2
             style={{
-              marginBottom: "14px",
-              fontSize: "20px",
+              margin: "0 0 14px",
+              fontSize: "clamp(17px, 4vw, 20px)",
             }}
           >
             Cadena conseguida
           </h2>
 
           <div
+            className="leaderboard-scroll"
             style={{
+              width: "100%",
+              minHeight: "75px",
               display: "flex",
               alignItems: "center",
               gap: "10px",
-              minHeight: "75px",
-              padding: "16px",
+              padding: "clamp(12px, 3vw, 16px)",
               overflowX: "auto",
+              overflowY: "hidden",
               border: "1px solid #273449",
               borderRadius: "16px",
               backgroundColor: "#101d31",
@@ -129,8 +166,10 @@ function GameOverScreen({
               <p
                 style={{
                   width: "100%",
+                  margin: 0,
                   textAlign: "center",
                   fontStyle: "italic",
+                  fontSize: "clamp(13px, 3vw, 16px)",
                   opacity: 0.6,
                 }}
               >
@@ -149,9 +188,11 @@ function GameOverScreen({
                 >
                   <span
                     style={{
-                      padding: "10px 16px",
+                      padding:
+                        "clamp(8px, 2vw, 10px) clamp(12px, 3vw, 16px)",
                       borderRadius: "12px",
                       backgroundColor: "#1e2c42",
+                      fontSize: "clamp(14px, 3vw, 17px)",
                     }}
                   >
                     {word}
@@ -159,9 +200,10 @@ function GameOverScreen({
 
                   {index < words.length - 1 && (
                     <span
+                      aria-hidden="true"
                       style={{
                         opacity: 0.55,
-                        fontSize: "20px",
+                        fontSize: "clamp(16px, 4vw, 20px)",
                       }}
                     >
                       →
@@ -179,6 +221,7 @@ function GameOverScreen({
             handleSave();
           }}
           style={{
+            width: "100%",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -189,7 +232,7 @@ function GameOverScreen({
             htmlFor="player-name"
             style={{
               fontWeight: "bold",
-              fontSize: "18px",
+              fontSize: "clamp(16px, 4vw, 18px)",
             }}
           >
             Ingresá tu nombre
@@ -201,52 +244,55 @@ function GameOverScreen({
             value={name}
             maxLength={10}
             autoFocus
+            autoComplete="off"
             placeholder="Tu nombre"
             onChange={(event) => setName(event.target.value)}
             style={{
-              width: "100%",
-              maxWidth: "350px",
-              height: "48px",
+              width: "min(100%, 350px)",
+              minHeight: "46px",
               padding: "0 16px",
               border: "1px solid #46556c",
               borderRadius: "10px",
               backgroundColor: "#20293a",
               color: "white",
-              fontSize: "17px",
+              fontSize: "clamp(15px, 3vw, 17px)",
               textAlign: "center",
               boxSizing: "border-box",
             }}
           />
 
-          <small style={{ opacity: 0.6 }}>
+          <small
+            style={{
+              fontSize: "clamp(12px, 3vw, 14px)",
+              opacity: 0.6,
+            }}
+          >
             Máximo 10 caracteres
           </small>
 
           <div
             style={{
+              width: "100%",
               display: "flex",
               justifyContent: "center",
-              gap: "12px",
               flexWrap: "wrap",
+              gap: "12px",
               marginTop: "12px",
             }}
           >
             <button
               type="submit"
-              disabled={!name.trim()}
+              disabled={!canSave}
               style={{
-                minWidth: "220px",
-                padding: "13px 20px",
+                width: "min(100%, 240px)",
+                minHeight: "46px",
+                padding: "12px 18px",
                 border: "none",
                 borderRadius: "10px",
-                backgroundColor: name.trim()
-                  ? "#5547e8"
-                  : "#4b5563",
+                backgroundColor: canSave ? "#5547e8" : "#4b5563",
                 color: "white",
-                fontSize: "16px",
-                cursor: name.trim()
-                  ? "pointer"
-                  : "not-allowed",
+                fontSize: "clamp(14px, 3vw, 16px)",
+                cursor: canSave ? "pointer" : "not-allowed",
               }}
             >
               Guardar y jugar de nuevo
@@ -256,13 +302,14 @@ function GameOverScreen({
               type="button"
               onClick={onRestart}
               style={{
-                minWidth: "170px",
-                padding: "13px 20px",
+                width: "min(100%, 200px)",
+                minHeight: "46px",
+                padding: "12px 18px",
                 border: "1px solid #46556c",
                 borderRadius: "10px",
                 backgroundColor: "transparent",
                 color: "white",
-                fontSize: "16px",
+                fontSize: "clamp(14px, 3vw, 16px)",
                 cursor: "pointer",
               }}
             >
